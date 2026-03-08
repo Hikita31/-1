@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Водопадский Вестник • Город Великолепия</title>
+    <style>
+        /* Шрифт: «Золотой шрифт» Морриса (Georgia + нюансы) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2b2b2b;
+            font-family: 'Georgia', 'Times New Roman', 'Plantagenet Cherokee', serif;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper {
+            max-width: 1000px;
+            width: 100%;
+            background: #fcf8ec;
+            border: 3px solid #2c2c2c;
+            padding: 35px 30px 25px 30px;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* Шапка */
+        .header {
+            text-align: center;
+            border-bottom: 3px double #2c2c2c;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #1f1f1f;
+            margin-bottom: 5px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 0 #c0b28a;
+        }
+
+        .header .subtitle {
+            font-size: 22px;
+            font-style: italic;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #1f1f1f;
+            border-top: 1px dashed #4a3e2e;
+            border-bottom: 1px dashed #4a3e2e;
+            display: inline-block;
+            padding: 6px 30px;
+            margin: 10px 0 8px 0;
+        }
+
+        .header .issue {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f1f1f;
+            border-top: 1px solid #3f321e;
+            padding-top: 10px;
+            margin-top: 5px;
+        }
+
+        .price-tag {
+            background: #2f2a1f;
+            color: #f2e9d0;
+            padding: 3px 15px;
+            border-radius: 30px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            font-family: 'Georgia', serif;
+        }
+
+        /* погодный блок */
+        .weather-block {
+            background: #eee7d9;
+            border: 2px solid #3b3222;
+            padding: 18px 20px;
+            margin: 20px 0 25px;
+            box-shadow: inset 1px 1px 0 #fff9ef, 4px 4px 0 rgba(0,0,0,0.15);
+        }
+
+        .weather-line {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #7a6b50;
+            padding: 8px 0;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 28px;
+            font-weight: 700;
+            border-bottom: 2px dotted #4f432b;
+            padding-bottom: 5px;
+            margin: 30px 0 15px;
+            color: #1f1f1f;
+            text-transform: uppercase;
+        }
+
+        .section-title small {
+            font-size: 18px;
+            font-style: italic;
+            text-transform: none;
+            font-weight: 400;
+        }
+
+        p, li {
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        ul {
+            margin-left: 30px;
+            font-size: 17px;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed #4f3e22;
+            margin: 25px 0;
+        }
+
+        .market-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        .market-list li {
+            padding: 8px 0 8px 10px;
+            border-bottom: 1px dashed #5f543a;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .market-list .price {
+            font-weight: bold;
+            background: #30281c;
+            color: #f0e2c5;
+            padding: 3px 15px;
+            border-radius: 30px;
+            font-size: 16px;
+        }
+
+        /* блок баек */
+        .jokes {
+            background: #f2ebda;
+            border: 3px double #4f3f28;
+            padding: 25px 25px 15px 25px;
+            margin: 30px 0;
+            box-shadow: 6px 6px 0 #b7a989;
+        }
+
+        .jokes h2 {
+            font-family: 'Georgia', serif;
+            font-size: 36px;
+            border-bottom: 2px solid #3b2e19;
+            margin-bottom: 20px;
+            color: #1e1a0f;
+        }
+
+        .joke-item {
+            margin-bottom: 22px;
+            padding-left: 25px;
+            border-left: 6px solid #6b4f2b;
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .joke-item::before {
+            content: "❧";
+            margin-right: 10px;
+            font-style: normal;
+            color: #4a3a1e;
+        }
+
+        /* вечерний выпуск */
+        .evening-box {
+            border: 3px double #312e24;
+            padding: 20px 25px;
+            margin: 30px 0 20px;
+            background: #e5dcc9;
+        }
+
+        .evening-box h3 {
+            font-size: 30px;
+            font-weight: 700;
+            border-bottom: 2px solid #51442a;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .evening-box ul {
+            list-style: none;
+            font-size: 18px;
+            line-height: 2.2;
+        }
+        .evening-box ul li:before {
+            content: "✦";
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin: 30px 0 10px;
+            font-size: 20px;
+            font-variant: small-caps;
+            color: #2d281b;
+            border-top: 2px solid #413825;
+            padding-top: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        /* всё лишнее удалено — никаких тизеров и выходных данных */
+        .teaser-row, .last-line {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper">
+
+    <!-- ШАПКА -->
+    <div class="header">
+        <h1>ВОДОПАДСКИЙ ВЕСТНИК</h1>
+        <div class="subtitle">Ежедневная газета Города Великолепия</div>
+        <div class="issue">
+            <span><strong>Год 1492 DR, 16 Элейнта (Осенний лист)</strong></span>
+            <span><strong>№ 847</strong></span>
+            <span class="price-tag">2 медных осколка</span>
+        </div>
+    </div>
+
+    <!-- ПОГОДА (полностью сохранена) -->
+    <div class="weather-block">
+        <h2 style="font-size:30px; margin-bottom:15px; border-bottom:2px solid #3d311a;">ПОГОДА В ВОДОПАДЕ: ДЫХАНИЕ ОСЕНИ</h2>
+        <div class="weather-line"><span><strong>Утро:</strong></span> <span>Плотный молочно-белый туман накрыл прибрежные районы. Видимость в <strong>Районе Дока</strong> и <strong>Южном Районе</strong> не превышает 30 футов. Стража усилила патрули.</span></div>
+        <div class="weather-line"><span><strong>День:</strong></span> <span>Туман рассеется к полудню. Выглянет бледное солнце. Город продолжает сохнуть после недели рекордных ливней.</span></div>
+        <div class="weather-line"><span><strong>Вечер:</strong></span> <span>Ясно, прохладно. Над Морем Мечей ожидается красивый закат. Температура упадет до +10°C.</span></div>
+        <div class="weather-line"><span><strong>Ночь:</strong></span> <span>Звёздно, холодно. Утром ожидается сильная роса.</span></div>
+    </div>
+
+    <hr>
+
+    <!-- СУДЕБНАЯ ХРОНИКА -->
+    <h2 class="section-title">СУДЕБНАЯ ХРОНИКА: <small>ГРОМКОЕ ДЕЛО РАССМАТРИВАЕТСЯ</small></h2>
+    <p>Вчера в <strong>Зале Слушаний №3 Суда Патронов</strong> началось рассмотрение дела о незаконном ввозе опасного существа. Двое клириков и сопровождавший их гном были задержаны у Северных ворот при попытке провести в город <strong>незарегистрированного варга</strong>.</p>
+    <p>Процесс ведет <strong>Магистр Гелдан</strong>. Эксперт, приглашенный для оценки состояния зверя, представил суду подробный отчет. Варг, по словам специалиста, находится в состоянии истощения, но не проявляет агрессии.</p>
+    <p>— <em>"Мы должны понять, является ли зверь жертвой обстоятельств"</em>, — заявил Магистр Гелдан, открывая заседание.</p>
+    <p>Подробности слушаний и имена участников не разглашаются до окончания процесса.</p>
+
+    <hr>
+
+    <!-- НОВЫЙ РАЙОН -->
+    <h2 class="section-title">СТОИТ ЛИ ОЖИДАТЬ НОВЫЙ РАЙОН?</h2>
+    <p><strong>Гильдия Каменщиков и Картографов представила амбициозный проект!</strong></p>
+    <p>На прошедшем заседании Гильдии был представлен план застройки склонов <strong>Горы Ватердип</strong>. Архитектор <strong>Бронда Камнерез</strong> продемонстрировала чертежи «каскадных домов», встроенных прямо в скалу.</p>
+    <p>— <em>"Гора Ватердип стоит полупустая! Мы предлагаем создать новый район — "Высотный Уступ"! Дома-террасы, соединенные лестницами и подъемниками. Вид на море и полная защита от наводнений!"</em></p>
+    <p>Проект уже вызвал бурные споры. Торговая Гильдия видит в этом потенциал для новых лавок. Другие выражают озабоченность влиянием строительства на древние гробницы в недрах горы.</p>
+    <p>Если проект одобрит Совет Лордов, через пять лет Водопад может обзавестись самым необычным районом в своей истории.</p>
+
+    <hr>
+
+    <!-- РОССКАЗНИ БАНД -->
+    <h2 class="section-title">РОССКАЗНИ БАНД: ЖЕНТЕРИМ VS КСАНАТАР</h2>
+    <p>Горожане, будьте бдительны! Последние две недели отмечены ростом напряженности между преступными синдикатами.</p>
+    <p>Стычки в темных переулках <strong>Северного района</strong> и на складах в <strong>Портовом квартале</strong> участились. Прошлой ночью жители слышали звон клинков в районе пакгаузов.</p>
+    <p>— <em>"Я вышел выбросить помои, а они там прямо на мостовой режут друг друга! У одного на руке глаз светился, у второго татуировка виверны"</em>, — рассказал лавочник.</p>
+    <p><strong>Настоятельно рекомендуем:</strong></p>
+    <ul>
+        <li>Избегать людей с татуировками в форме <strong>глаза</strong> и <strong>виверны</strong>.</li>
+        <li>Не выходить на улицу в ночное время без необходимости.</li>
+        <li>При первых признаках драки — укрыться в ближайшем здании и вызвать стражу.</li>
+    </ul>
+
+    <hr>
+
+    <!-- РЫНОК -->
+    <h2 class="section-title">РЫНОК РАСТИТЕЛЬНЫХ КУЛЬТУР: ЦЕНЫ ПО-ПРЕЖНЕМУ КУСАЮТСЯ</h2>
+    <p>Несмотря на прошедшую неделю ливней, последствия летней засухи все еще ощущаются. Колодцы наполняются медленно, а новый урожай появится нескоро.</p>
+    <p><strong>Что почем сегодня на Торговом Рынке:</strong></p>
+    <ul class="market-list">
+        <li><span>Буханка хлеба</span> <span class="price">1 серебряный</span></li>
+        <li><span>Мука (фунт)</span> <span class="price">1 серебряный</span></li>
+        <li><span>Мешок яблок</span> <span class="price">5 серебряных</span></li>
+        <li><span>Дорожный рацион</span> <span class="price">1 золотой</span></li>
+        <li><span>Свежая зелень (пучок)</span> <span class="price">3 серебряных (редкость!)</span></li>
+    </ul>
+    <p>Торговцы надеются, что затяжные осенние дожди поправят положение и через месяц-другой цены вернутся к обычным.</p>
+
+    <!-- БАЙКИ -->
+    <div class="jokes">
+        <h2>БАЙКИ ИЗ ТРАКТИРА «ПЬЯНЫЙ БЕГЕМОТ»</h2>
+        <div class="joke-item">— Заходит эльф в таверну, заказывает вино. Сидит час, два, три. Трактирщик подходит: — Уважаемый, вы уже пятый час над одной кружкой сидите. В чем дело? Эльф грустно так отвечает: — Да понимаете, жена сказала: «Пока не допьешь — домой не возвращайся».</div>
+        <div class="joke-item">— Встречаются два дварфа. Один другого спрашивает: — Ты чего такой хмурый? — Да понимаешь, кузницу открыл, а клиентов нет. — А вывеску повесил? — Повесил: «Лучшая кузница во всем Водопаде!» — И что? — Приходят каждый день, показывают на вывеску и говорят: «Ну раз лучшая, то докажи — скидку сделай».</div>
+        <div class="joke-item">— Сидит старый маг на скамейке, кормит голубей. Подходит юный волшебник: — Мастер, а правда, что вы умеете превращать воду в вино? — Правда, сынок. — А научите? — Научу. Только сначала сходи в погреб, принеси бутылку вина. — Зачем? — Превращать буду. Из воды вино делать долго и сложно, а из вина — вообще мгновенно.</div>
+        <div class="joke-item">— Приходит женщина на рынок, выбирает рыбу. Продавец нахваливает: — Госпожа, берите эту! Она только утром из Моря Мечей! Женщина подозрительно нюхает: — А почему от нее морем не пахнет? Продавец вздыхает: — Госпожа, от стираной рубашки тоже потом не пахнет.</div>
+    </div>
+
+    <!-- ВЕЧЕРНИЙ ВЫПУСК -->
+    <div class="evening-box">
+        <h3>ЧИТАЙТЕ В ВЕЧЕРНЕМ ВЫПУСКЕ:</h3>
+        <ul>
+            <li><strong>Исход суда</strong> — виновны или оправданы?</li>
+            <li><strong>Судьба изъятого зверя</strong> — что решил Магистрат?</li>
+            <li><strong>Свежие цены на рынке</strong> после объявления итогов недели.</li>
+            <li><strong>Происшествия в ночном городе</strong> — репортаж с места стычек.</li>
+        </ul>
+    </div>
+
+    <!-- ФИНАЛЬНАЯ ФРАЗА (ПОДПИСКА) — всё строго по тексту -->
+    <div class="footer-note">
+        <strong>Подписывайтесь на «Водопадский Вестник» и будьте в курсе всех событий Города Великолепия!</strong>
+    </div>
+
+    <!-- ВСЁ, БОЛЬШЕ НИЧЕГО НЕТ -->
+</div>
+</body>
+</html>
